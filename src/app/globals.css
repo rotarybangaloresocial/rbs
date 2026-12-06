@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-white text-rotary-slate font-sans;
+  }
+}
+
+.rotary-gradient {
+  background: linear-gradient(135deg, #0f2f63 0%, #17458f 55%, #0067c8 100%);
+}
+
+.rotary-kicker {
+  @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-rotary-azure;
+}
+
+.rotary-kicker::before {
+  content: "";
+  @apply inline-block h-0.5 w-6 bg-rotary-gold;
+}
