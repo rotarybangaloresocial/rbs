@@ -20,29 +20,33 @@ export default function RotaryStoryPage() {
         {/* 1. Hero */}
         <section className="hero navy">
           <div className="wrap">
-            <p className="kicker">
-              Rotary District 3191 &middot; Lead Club: Rotary Bangalore Social
-            </p>
-            <h1>Rotary Story</h1>
-            <p className="sub">
-              Every Rotarian has a story.{" "}
-              <span className="gold-t">Learn to tell yours.</span>
+            <div className="hero-top">
+              <p className="kicker">
+                A Rotary District 3191 Vocational Service Initiative
+              </p>
+              <span className="hero-badge">FIRST BATCH &middot; ONLY 10 SEATS</span>
+            </div>
+            <h1>
+              Rotary <span className="gold-t">Story</span>
+            </h1>
+            <div className="hero-bar" aria-hidden="true" />
+            <p className="sub">Tell your Rotary story. Learn to tell it well.</p>
+            <p className="sub hero-heart">
+              Help heal a child&rsquo;s heart. <span aria-hidden="true">♥</span>
             </p>
             <p className="lead">
               A 4-week coaching program that helps Rotarians share their Rotary
-              story, and learn the art of storytelling along the way. It ends
-              with every participant telling their story live, in front of
-              fellow Rotarians.
+              story, and learn the art of storytelling along the way.
             </p>
             <ul className="chips">
-              <li>10 seats in the first batch</li>
+              {/* <li>10 seats in the first batch</li> */}
               <li>Starts Monday, 14 December 2026</li>
-              <li>
+              {/* <li>
                 ₹6,000{" "}
                 <s>
                   <span className="sr">was </span>₹10,000
                 </s>
-              </li>
+              </li> */}
             </ul>
             <div className="cta">
               <a href="#register" className="btn btn-gold">
@@ -182,22 +186,27 @@ export default function RotaryStoryPage() {
         {/* 5. Program Fee */}
         <section className="cream on-light" aria-label="Program fee">
           <div className="wrap">
-            <div className="fee">
-              <p className="price">
-                ₹6,000
-                <s>
-                  <span className="sr">was </span>₹10,000
-                </s>
-              </p>
-              <p className="per">per participant, first batch only</p>
-              <p>
-                Includes daily coached practice, 4 Impact Practice Rooms, LMS
-                access and Rotary Story Night.
-              </p>
-              <p className="cause-note">
-                Funds will go to supporting a cause &mdash; paediatric heart
-                surgery.
-              </p>
+            <div className="fee-grid">
+              <div className="fee">
+                <p className="price">
+                  ₹6,000
+                  <s>
+                    <span className="sr">was </span>₹10,000
+                  </s>
+                </p>
+                <p className="per">per participant, first batch only</p>
+                <p>
+                  Includes daily coached practice, 4 Impact Practice Rooms, LMS
+                  access and Rotary Story Night.
+                </p>
+              </div>
+
+              <div className="card cause-card">
+                <p className="cause-highlight">
+                  ❤️ ₹3,000 from every participant goes towards paediatric heart
+                  surgery .*
+                </p>
+              </div>
             </div>
           </div>
         </section>
@@ -327,6 +336,7 @@ export default function RotaryStoryPage() {
                   width={140}
                   height={160}
                   loading="lazy"
+                  style={{ objectPosition: "50% 15%" }}
                 />
                 <div>
                   <p className="role">DISTRICT GOVERNOR</p>
@@ -342,7 +352,7 @@ export default function RotaryStoryPage() {
                   width={140}
                   height={160}
                   loading="lazy"
-                  style={{ objectPosition: "50% 20%" }}
+                  style={{ objectPosition: "50% 22%" }}
                 />
                 <div>
                   <p className="role">DIRECTOR</p>
@@ -350,15 +360,37 @@ export default function RotaryStoryPage() {
                   <p>District Vocational Service</p>
                 </div>
               </div>
-              <div className="card">
-                <p className="role">CLUB PRESIDENT</p>
-                <h3 className="name">Rtn. Arini Ghosh</h3>
-                <p>Rotary Bangalore Social</p>
+              <div className="card leader">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/rotarystory/arini-ghosh.jpg"
+                  alt="Rtn. Arini Ghosh"
+                  width={140}
+                  height={160}
+                  loading="lazy"
+                  style={{ objectPosition: "50% 15%" }}
+                />
+                <div>
+                  <p className="role">CLUB PRESIDENT</p>
+                  <h3>Rtn. Arini Ghosh</h3>
+                  <p>Rotary Bangalore Social</p>
+                </div>
               </div>
-              <div className="card">
-                <p className="role">CLUB SECRETARY</p>
-                <h3 className="name">Rtn. Raghu Bannur</h3>
-                <p>Rotary Bangalore Social</p>
+              <div className="card leader">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/rotarystory/raghu-bannur.jpg"
+                  alt="Rtn. Raghu Bannur"
+                  width={140}
+                  height={160}
+                  loading="lazy"
+                  style={{ objectPosition: "50% 15%" }}
+                />
+                <div>
+                  <p className="role">CLUB SECRETARY</p>
+                  <h3>Rtn. Raghu Bannur</h3>
+                  <p>Rotary Bangalore Social</p>
+                </div>
               </div>
             </div>
           </div>
@@ -387,8 +419,7 @@ export default function RotaryStoryPage() {
             </p>
           </div>
           <p className="copy">
-            &copy; 2026 YGB Club. Rotary marks are used by Rotary Bangalore
-            Social for this club program.
+            &copy; 2026 Rotary Bangalore Social.
           </p>
         </div>
       </footer>

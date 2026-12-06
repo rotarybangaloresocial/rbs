@@ -1,14 +1,25 @@
 "use client";
 
-import { useState } from "react";
+import { MouseEvent, useState } from "react";
 
 export function RotaryStoryHeader() {
   const [open, setOpen] = useState(false);
 
+  function handleLogoClick(e: MouseEvent<HTMLAnchorElement>) {
+    e.preventDefault();
+    setOpen(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   return (
     <header className="hdr">
       <div className="wrap">
-        <div className="logos">
+        <a
+          href="#top"
+          className="logos logo-link"
+          aria-label="Back to top — Rotary Story"
+          onClick={handleLogoClick}
+        >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/rotarystory/rotary-district-3191.jpg"
@@ -26,7 +37,7 @@ export function RotaryStoryHeader() {
             width={76}
             height={44}
           />
-        </div>
+        </a>
 
         <button
           type="button"
@@ -81,7 +92,12 @@ export function RotaryStoryHeader() {
           </ul>
         </nav>
 
-        <div className="lead-club">
+        <a
+          href="#top"
+          className="lead-club logo-link"
+          aria-label="Back to top — Rotary Bangalore Social"
+          onClick={handleLogoClick}
+        >
           <small>LEAD CLUB</small>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -91,7 +107,7 @@ export function RotaryStoryHeader() {
             width={165}
             height={60}
           />
-        </div>
+        </a>
       </div>
     </header>
   );

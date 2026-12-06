@@ -185,32 +185,38 @@
 .rs-page .hdr .wrap {
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-height: 72px;
-  padding-top: 8px;
-  padding-bottom: 8px;
+  gap: 10px;
+  min-height: 74px;
+  padding: 8px 16px;
+}
+
+.rs-page .logo-link {
+  text-decoration: none;
+  cursor: pointer;
 }
 
 .rs-page .logos {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
+  order: 1;
 }
 
 .rs-page .divider {
   width: 1px;
-  height: 36px;
+  height: 30px;
   background: var(--line);
+  flex: none;
 }
 
 .rs-page .logo-d {
-  height: 34px;
+  height: 30px;
   width: auto;
 }
 
 .rs-page .logo-c {
-  height: 34px;
+  height: 30px;
   width: auto;
   border: 1px solid var(--line);
 }
@@ -221,29 +227,38 @@
   flex-direction: column;
   align-items: center;
   gap: 2px;
+  flex: none;
+  order: 2;
 }
 
 .rs-page .lead-club small {
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   color: var(--gold-d);
 }
 
 .rs-page .logo-s {
-  height: 44px;
+  height: 38px;
   width: auto;
 }
 
 .rs-page .menu-btn {
-  min-width: 48px;
-  min-height: 48px;
+  order: 3;
+  flex: none;
+  position: relative;
+  z-index: 5;
+  min-width: 56px;
+  min-height: 44px;
+  padding: 0 12px;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: #fff;
   color: var(--navy);
   font: 600 0.85rem var(--font-b);
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .rs-page .nav {
@@ -252,9 +267,13 @@
   left: 0;
   right: 0;
   top: 100%;
+  z-index: 50;
   background: #fff;
   border-bottom: 1px solid var(--line);
+  box-shadow: 0 12px 28px rgba(11, 35, 64, 0.14);
   padding: 8px 20px 18px;
+  max-height: calc(100dvh - 74px);
+  overflow-y: auto;
 }
 
 .rs-page .nav.open {
@@ -288,13 +307,23 @@
 }
 
 @media (min-width: 960px) {
+  .rs-page .hdr .wrap {
+    gap: 12px;
+    min-height: 78px;
+    padding: 10px 20px;
+  }
+
   .rs-page .logo-d,
   .rs-page .logo-c {
     height: 44px;
   }
 
+  .rs-page .divider {
+    height: 36px;
+  }
+
   .rs-page .logo-s {
-    height: 60px;
+    height: 52px;
   }
 
   .rs-page .menu-btn {
@@ -304,9 +333,13 @@
   .rs-page .nav {
     display: block;
     position: static;
+    order: 2;
     border: 0;
+    box-shadow: none;
     padding: 0;
     margin: 0 auto;
+    max-height: none;
+    overflow: visible;
   }
 
   .rs-page .nav ul {
@@ -328,22 +361,24 @@
   }
 
   .rs-page .lead-club {
+    order: 3;
     margin-left: 0;
   }
 }
 
 @media (max-width: 400px) {
+
   .rs-page .logo-d,
   .rs-page .logo-c {
-    height: 28px;
+    height: 26px;
   }
 
   .rs-page .logo-s {
-    height: 36px;
+    height: 32px;
   }
 
   .rs-page .divider {
-    height: 28px;
+    height: 24px;
   }
 }
 
@@ -355,22 +390,62 @@
 
 @media (min-width: 768px) {
   .rs-page .hero {
-    padding: 112px 0;
+    padding: 96px 0 112px;
   }
+}
+
+.rs-page .hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.rs-page .hero-top .kicker {
+  margin-bottom: 0;
+}
+
+.rs-page .hero-badge {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--navy);
+  font-family: var(--font-b);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 999px;
 }
 
 .rs-page .hero h1 {
   font-size: clamp(3rem, 11vw, 6.2rem);
   font-weight: 700;
   color: #fff;
-  margin: 8px 0 18px;
+  margin: 4px 0 18px;
+}
+
+.rs-page .hero-bar {
+  width: 96px;
+  height: 4px;
+  background: var(--gold);
+  border-radius: 999px;
+  margin-bottom: 24px;
 }
 
 .rs-page .hero .sub {
   font-family: var(--font-h);
   font-size: clamp(1.35rem, 3.4vw, 2rem);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.25;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.rs-page .hero .hero-heart {
+  color: #E2554D;
   margin-bottom: 18px;
 }
 
@@ -416,6 +491,7 @@
   .rs-page .g4 {
     grid-template-columns: repeat(2, 1fr);
   }
+
   .rs-page .g2 {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -515,13 +591,16 @@
   .rs-page .grades {
     grid-template-columns: repeat(4, 1fr);
   }
+
   .rs-page .grades li {
     padding: 30px 16px 0 0;
   }
+
   .rs-page .grades li::before {
     left: 0;
     top: 0;
   }
+
   .rs-page .grades li:not(:last-child)::after {
     left: 20px;
     right: 6px;
@@ -640,9 +719,6 @@
     align-items: center;
     gap: 16px;
   }
-  .rs-page .week summary {
-    cursor: default;
-  }
 }
 
 .rs-page .finale {
@@ -664,14 +740,45 @@
 }
 
 /* fee + register */
+.rs-page .fee-grid {
+  display: grid;
+  gap: 20px;
+  align-items: stretch;
+}
+
+@media (min-width: 768px) {
+  .rs-page .fee-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 .rs-page .fee {
-  max-width: 560px;
-  margin: 0 auto;
+  width: 100%;
   text-align: center;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: var(--r);
   padding: 36px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.rs-page .cause-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 36px 28px;
+}
+
+.rs-page .cause-card .cause-highlight {
+  font-family: var(--font-h);
+  font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.45;
 }
 
 .rs-page .fee .price {
@@ -739,6 +846,20 @@
   margin-top: 12px;
 }
 
+.rs-page .pay-tax-note {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--gold-d);
+}
+
+.rs-page .pay-tax-note a {
+  color: var(--navy);
+  font-weight: 700;
+}
+
 .rs-page .pay-box {
   background: #fff;
   color: var(--text);
@@ -795,7 +916,7 @@
 .rs-page .bank-row dt {
   color: var(--muted);
   font-weight: 500;
-  min-width: 120px;
+  min-width: 140px;
 }
 
 .rs-page .bank-row dd {
@@ -1004,14 +1125,23 @@
   display: flex;
   gap: 20px;
   align-items: center;
+  height: 100%;
 }
 
 .rs-page .leader img {
   width: 140px;
-  height: 160px;
+  height: 185px;
   object-fit: cover;
+  object-position: 50% 18%;
   border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #EEF1F5;
   flex: none;
+}
+
+.rs-page .leader>div {
+  min-width: 0;
+  flex: 1;
 }
 
 @media (max-width: 420px) {

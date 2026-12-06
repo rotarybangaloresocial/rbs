@@ -1,7 +1,5 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-
 const WEEKS = [
   {
     title: "Week 1: Mon 14 – Sun 20 December 2026",
@@ -86,43 +84,8 @@ const WEEKS = [
 ];
 
 export function ScheduleWeeks() {
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-    const mq = window.matchMedia("(min-width: 768px)");
-
-    const syncDesktopOpen = () => {
-      const detailsList = el.querySelectorAll<HTMLDetailsElement>("details.week");
-      detailsList.forEach((d) => {
-        if (mq.matches) {
-          d.open = true;
-        }
-      });
-    };
-
-    const preventDesktopCollapse = (e: Event) => {
-      if (mq.matches) {
-        e.preventDefault();
-      }
-    };
-
-    const summaries = el.querySelectorAll("details.week > summary");
-    summaries.forEach((s) => s.addEventListener("click", preventDesktopCollapse));
-    mq.addEventListener("change", syncDesktopOpen);
-    syncDesktopOpen();
-
-    return () => {
-      summaries.forEach((s) =>
-        s.removeEventListener("click", preventDesktopCollapse)
-      );
-      mq.removeEventListener("change", syncDesktopOpen);
-    };
-  }, []);
-
   return (
-    <div ref={containerRef}>
+    <div>
       {WEEKS.map((week) => (
         <details key={week.title} className="week" open>
           <summary>
