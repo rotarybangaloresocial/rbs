@@ -11,5 +11,6 @@
 .DS_Store
 *.pem
 .env*
+!.env.example
 .wrangler/
 *.tsbuildinfo
