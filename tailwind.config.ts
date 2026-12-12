@@ -22,7 +22,7 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-open-sans)", "Arial", "sans-serif"],
+        sans: ['"Open Sans"', "Arial", "sans-serif"],
         serif: ["Georgia", "Cambria", "Times New Roman", "serif"],
       },
       boxShadow: {

@@ -1,0 +1,39 @@
+.home3d-hero {
+  background: radial-gradient(circle at 72% 28%, #1e57b5 0%, #17458f 38%, #0c2552 78%, #081838 100%);
+}
+
+.home3d-grid-floor {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  transform: perspective(650px) rotateX(62deg);
+  transform-origin: center bottom;
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.65), transparent 82%);
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.home3d-float {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.home3d-float-delayed {
+  animation: floatSlow 6.5s ease-in-out 1.4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home3d-float,
+  .home3d-float-delayed {
+    animation: none;
+  }
+}
+
