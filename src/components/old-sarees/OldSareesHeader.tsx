@@ -87,6 +87,11 @@ export function OldSareesHeader() {
               </a>
             </li>
             <li>
+              <a href="#flyers" onClick={() => setOpen(false)}>
+                Flyers
+              </a>
+            </li>
+            <li>
               <a href="#contact" onClick={() => setOpen(false)}>
                 Contact
               </a>

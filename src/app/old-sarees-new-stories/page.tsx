@@ -1,27 +1,29 @@
 import type { Metadata } from "next";
 import "./old-sarees.css";
 import { OldSareesHeader } from "@/components/old-sarees/OldSareesHeader";
-import { PosterShowcase } from "@/components/old-sarees/PosterShowcase";
+import { SareeScrollCanvas3D } from "@/components/old-sarees/SareeScrollCanvas3D";
+import { UnfoldTopButton } from "@/components/old-sarees/UnfoldTopButton";
 
 export const metadata: Metadata = {
   title:
     "Old Sarees. New Stories. | Joint Club Saree Drive | Rotary Bangalore Social",
   description:
-    "Joint club initiative saree collection drive by Rotary Bangalore Social. Rescued girls and women stitch donated sarees into handmade bags for a sustainable livelihood.",
+    "Scroll through the unfolding 3D saree canvas that transforms into a stitched handmade bag as you explore the Old Sarees. New Stories. joint club project.",
 };
 
 export default function OldSareesNewStoriesPage() {
   return (
     <div className="os-page" id="top">
+      <SareeScrollCanvas3D />
       <OldSareesHeader />
 
       <main>
-        {/* 1. Hero with Interactive Unstretched Poster Switcher */}
+        {/* 1. Hero directly over the Unfolding 3D Saree Canvas */}
         <section className="hero">
           <div className="wrap">
             <div className="hero-grid">
-              <div>
-                <span className="pill-kicker">
+              <div className="hero-card">
+                <span className="kicker-line">
                   Joint Club Project &middot; First Tranche &middot; Saree Drive
                 </span>
                 <h1>
@@ -57,7 +59,11 @@ export default function OldSareesNewStoriesPage() {
                 </div>
               </div>
 
-              <PosterShowcase />
+              <div className="hero-pleat-window">
+                <p className="scroll-hint">
+                  Move cursor &amp; scroll to fold the saree into a bag &darr;
+                </p>
+              </div>
             </div>
           </div>
         </section>
@@ -74,26 +80,21 @@ export default function OldSareesNewStoriesPage() {
                 <p className="stat-num">300</p>
                 <p className="stat-label">🎄 sarees by Christmas (First Tranche)</p>
               </div>
-              <div className="stat-item">
-                <p className="stat-num">12 Dec</p>
-                <p className="stat-label">first collection at Peace Symposium</p>
-              </div>
             </div>
           </div>
         </section>
 
         <div className="welcome-strip">
           Rotary, Rotaract &amp; Interact clubs across 3 districts, and an
-          international club. <strong>All are welcome!</strong> &middot; Joint
-          Club Meeting: Thu, 3 Dec 2026 &middot; Lead Club:{" "}
-          <strong>Rotary Bangalore Social</strong>
+          international club. <strong>All are welcome!</strong> &middot; Lead
+          Club: <strong>Rotary Bangalore Social</strong>
         </div>
 
         {/* 3. Three Ways to Support & Why Join */}
         <section className="sec" id="support">
           <div className="wrap">
             <div className="split-grid">
-              <div className="panel-card">
+              <div className="flow-block">
                 <div>
                   <span className="sec-kicker">How You Can Help</span>
                   <h2>Three Ways to Support</h2>
@@ -127,7 +128,7 @@ export default function OldSareesNewStoriesPage() {
                 </div>
               </div>
 
-              <div className="panel-card">
+              <div className="flow-block">
                 <div>
                   <span className="sec-kicker">Rotary Impact</span>
                   <h2>Why Your Club Should Join</h2>
@@ -166,7 +167,7 @@ export default function OldSareesNewStoriesPage() {
                   </ul>
                 </div>
 
-                <div className="stitch-card">
+                <div className="stitch-media">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="/images/old-sarees-new-stories/stitch-story.jpg"
@@ -185,7 +186,7 @@ export default function OldSareesNewStoriesPage() {
         </section>
 
         {/* 4. First Tranche: Club Levels */}
-        <section className="sec sec-alt" id="club-levels">
+        <section className="sec" id="club-levels">
           <div className="wrap">
             <div className="sec-head">
               <span className="sec-kicker">First Tranche</span>
@@ -197,34 +198,28 @@ export default function OldSareesNewStoriesPage() {
             </div>
 
             <div className="tiers-grid">
-              <article className="tier-card">
-                <div className="tier-hdr teal">🤝 Supporting Club</div>
-                <div className="tier-body">
-                  <p className="tier-sarees">1+</p>
-                  <p className="tier-sarees-sub">saree (minimum)</p>
-                  <p className="tier-plus">+</p>
-                  <p className="tier-amount teal">₹1,000</p>
-                </div>
+              <article className="tier-item">
+                <p className="tier-label teal">🤝 Supporting Club</p>
+                <p className="tier-sarees">1+</p>
+                <p className="tier-sarees-sub">saree (minimum)</p>
+                <p className="tier-plus">+</p>
+                <p className="tier-amount teal">₹1,000</p>
               </article>
 
-              <article className="tier-card">
-                <div className="tier-hdr gold">🌟 Partner Club</div>
-                <div className="tier-body">
-                  <p className="tier-sarees">10+</p>
-                  <p className="tier-sarees-sub">sarees</p>
-                  <p className="tier-plus">+</p>
-                  <p className="tier-amount gold">₹2,000</p>
-                </div>
+              <article className="tier-item">
+                <p className="tier-label gold">🌟 Partner Club</p>
+                <p className="tier-sarees">10+</p>
+                <p className="tier-sarees-sub">sarees</p>
+                <p className="tier-plus">+</p>
+                <p className="tier-amount gold">₹2,000</p>
               </article>
 
-              <article className="tier-card">
-                <div className="tier-hdr maroon">🏆 Champion Club</div>
-                <div className="tier-body">
-                  <p className="tier-sarees">20+</p>
-                  <p className="tier-sarees-sub">sarees</p>
-                  <p className="tier-plus">+</p>
-                  <p className="tier-amount maroon">₹3,000</p>
-                </div>
+              <article className="tier-item">
+                <p className="tier-label maroon">🏆 Champion Club</p>
+                <p className="tier-sarees">20+</p>
+                <p className="tier-sarees-sub">sarees</p>
+                <p className="tier-plus">+</p>
+                <p className="tier-amount maroon">₹3,000</p>
               </article>
             </div>
 
@@ -239,7 +234,7 @@ export default function OldSareesNewStoriesPage() {
         <section className="sec" id="saree-guidelines">
           <div className="wrap">
             <div className="split-grid">
-              <div className="panel-card">
+              <div className="flow-block">
                 <div>
                   <span className="sec-kicker">Quality Checklist</span>
                   <h2>What Makes a Good Saree?</h2>
@@ -281,7 +276,7 @@ export default function OldSareesNewStoriesPage() {
                 </div>
               </div>
 
-              <div className="panel-card">
+              <div className="flow-block">
                 <div>
                   <span className="sec-kicker">Collection Schedule</span>
                   <h2>Next Steps &amp; Milestones</h2>
@@ -326,7 +321,7 @@ export default function OldSareesNewStoriesPage() {
         </section>
 
         {/* 6. How It Works — Action Steps for Clubs & Donors */}
-        <section className="sec sec-alt" id="how-it-works">
+        <section className="sec" id="how-it-works">
           <div className="wrap">
             <div className="sec-head">
               <span className="sec-kicker">Step-by-Step Guide</span>
@@ -337,15 +332,25 @@ export default function OldSareesNewStoriesPage() {
               </p>
             </div>
 
-            <div className="wa-banner">
+            <div className="wa-line">
               <span className="wa-kicker">Join the WhatsApp Group</span>
               <span className="wa-name">Old Sarees New Stories – D3191</span>
+              <div className="wa-cta">
+                <a
+                  href="https://chat.whatsapp.com/J9cw8X1T4EOCPivSBCzih4"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-teal"
+                >
+                  Join WhatsApp Group
+                </a>
+              </div>
             </div>
 
             <div className="steps-grid">
-              <article className="step-card">
+              <article className="step-item">
                 <div className="step-top">
-                  <span className="step-num">1</span>
+                  <span className="step-num">1.</span>
                   <h3>Nominate a Coordinator (SPOC)</h3>
                 </div>
                 <p>
@@ -356,9 +361,9 @@ export default function OldSareesNewStoriesPage() {
                 </p>
               </article>
 
-              <article className="step-card">
+              <article className="step-item">
                 <div className="step-top">
-                  <span className="step-num">2</span>
+                  <span className="step-num">2.</span>
                   <h3>Share Club Level &amp; Estimate</h3>
                 </div>
                 <p>
@@ -368,9 +373,9 @@ export default function OldSareesNewStoriesPage() {
                 </p>
               </article>
 
-              <article className="step-card">
+              <article className="step-item">
                 <div className="step-top">
-                  <span className="step-num">3</span>
+                  <span className="step-num">3.</span>
                   <h3>Collect Sarees from Members</h3>
                 </div>
                 <p>
@@ -379,9 +384,9 @@ export default function OldSareesNewStoriesPage() {
                 </p>
               </article>
 
-              <article className="step-card">
+              <article className="step-item">
                 <div className="step-top">
-                  <span className="step-num">4</span>
+                  <span className="step-num">4.</span>
                   <h3>Label Every Saree</h3>
                 </div>
                 <p>
@@ -392,9 +397,9 @@ export default function OldSareesNewStoriesPage() {
                 </p>
               </article>
 
-              <article className="step-card">
+              <article className="step-item">
                 <div className="step-top">
-                  <span className="step-num">5</span>
+                  <span className="step-num">5.</span>
                   <h3>Hand Over &amp; Confirm Serials</h3>
                 </div>
                 <p>
@@ -405,16 +410,76 @@ export default function OldSareesNewStoriesPage() {
                 </p>
               </article>
 
-              <article className="step-card">
+              <article className="step-item">
                 <div className="step-top">
-                  <span className="step-num">6</span>
+                  <span className="step-num">6.</span>
                   <h3>Spread the Word</h3>
                 </div>
                 <p>
-                  Share this initiative and flyer across your club members so
-                  every club helps transform old sarees into new livelihoods.
+                  Share this initiative and flyers below across your club
+                  members so every club helps reach the 300-saree target.
                 </p>
               </article>
+            </div>
+          </div>
+        </section>
+
+        {/* 7. Dedicated Official Flyers Section */}
+        <section className="sec" id="flyers">
+          <div className="wrap">
+            <div className="sec-head">
+              <h2 className="sec-title">Project Flyers to Share</h2>
+            </div>
+
+            <div className="flyers-grid">
+              <div className="flyer-item">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/old-sarees-new-stories/poster.jpg"
+                  alt="Old Sarees. New Stories. — Joint Club Initiative Saree Collection Drive flyer"
+                  width={819}
+                  height={1024}
+                  loading="lazy"
+                />
+                <p className="flyer-cap">Saree Collection Drive Flyer</p>
+              </div>
+
+              <div className="flyer-item">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/old-sarees-new-stories/poster-tranche.jpg"
+                  alt="Old Sarees. New Stories. — First Tranche Club Levels and How It Works flyer"
+                  width={819}
+                  height={1024}
+                  loading="lazy"
+                />
+                <p className="flyer-cap">First Tranche &middot; Club Levels Flyer</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 8. Finale Window: Saree Transformed into Tote Bag */}
+        <section className="finale-sec" id="bag-finale">
+          <div className="wrap" style={{ width: "100%" }}>
+            <div className="finale-grid">
+              <div className="finale-copy">
+                <span className="sec-kicker">Transformation Complete</span>
+                <h2>From Donated Saree to Handmade Bag</h2>
+                <p>
+                  Every fold along your scroll came together into one stitched
+                  saree bag — built with brocade borders, sturdy silk handles,
+                  and real livelihood for rescued girls and women.
+                </p>
+                <div className="cta-row">
+                  <UnfoldTopButton className="btn btn-gold" />
+                  <a href="#club-levels" className="btn btn-teal">
+                    Pledge Your Club
+                  </a>
+                </div>
+              </div>
+
+              <div className="finale-window" aria-hidden="true" />
             </div>
           </div>
         </section>
@@ -422,16 +487,27 @@ export default function OldSareesNewStoriesPage() {
 
       <div className="motto-bar">One saree. One club. One story at a time.</div>
 
-      {/* 7. Contact Footer */}
+      {/* 9. Contact Footer with Bag Lineup Photo */}
       <footer className="contact-band" id="contact">
         <div className="wrap">
           <div className="contact-grid">
-            <div>
-              <p className="contact-kicker">
-                For details, contact your club SPOC or
-              </p>
-              <p className="contact-name">Arini Ghosh</p>
-              <p className="contact-role">President, Rotary Bangalore Social</p>
+            <div className="contact-left-wrap">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/old-sarees-new-stories/saree-bags.jpg"
+                alt="Handmade tote bags stitched from donated sarees"
+                width={96}
+                height={80}
+                className="ftr-bags-badge"
+                loading="lazy"
+              />
+              <div>
+                <p className="contact-kicker">
+                  For details, contact your club SPOC or
+                </p>
+                <p className="contact-name">Arini Ghosh</p>
+                <p className="contact-role">President, Rotary Bangalore Social</p>
+              </div>
             </div>
 
             <div className="contact-right">
